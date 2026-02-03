@@ -118,7 +118,7 @@
     <div class="row mt-3">
         <div class="col-6 text-center">
             <div class="h4">AI's move</div>
-            <div class="border border-dark w-50 mx-auto rounded" style="height: 38px">
+            <div class="border border-dark w-50 mx-auto rounded" id="ai-move" style="height: 38px">
             </div>
         </div>
         <div class="col-6 text-center">
@@ -127,10 +127,10 @@
                 <input type="text" class="form-control w-50 mx-auto border-dark" id="opp-move">
             </div>
             <div>
-                <button id="wasabi-btn">Wasabi</button>
+                <button id="wasabi-btn" class="btn border border-dark mt-3 btn-light" onclick="toggleWasabi()">Wasabi</button>
             </div>
             <div>
-                <button id="submit-move-btn" class="w-25 fw-bold btn btn-primary mt-3">Submit</button>
+                <button id="submit-move-btn" class="w-25 fw-bold btn btn-primary mt-3" onclick="move()">Submit</button>
             </div>
         </div>
     </div>

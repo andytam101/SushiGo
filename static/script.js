@@ -49,6 +49,22 @@ const cardTypes = [
 const decreaseButtons = document.querySelectorAll('.btn-danger');
 const increaseButtons = document.querySelectorAll('.btn-success');
 
+let wasabi = false
+
+
+const toggleWasabi = () => {
+    wasabi = !wasabi
+    const wasabiBtn = document.getElementById("wasabi-btn")
+
+    if (wasabi) {
+        wasabiBtn.classList.add("btn-success")
+        wasabiBtn.classList.remove("btn-light")
+    } else {
+        wasabiBtn.classList.add("btn-light")
+        wasabiBtn.classList.remove("btn-success")
+    }
+}
+
 // Add event listeners to decrease buttons
 decreaseButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -70,14 +86,45 @@ increaseButtons.forEach((btn) => {
 });
 
 
+const displayMove = move => {
+    document.getElementById("ai-move").innerHTML = move
+}
+
+
+const move = () => {
+    const moveStr = document.getElementById("opp-move").value
+    console.log(moveStr)
+    const data = {
+        "move": moveStr,
+        "wasabi": wasabi
+    }
+    document.getElementById('opp-move').value = ""
+
+    fetch('./move', {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        body: JSON.stringify(data)
+    }).then(response => response.json()).then(
+        json => {
+            console.log(json)
+            if ("move" in json) {
+                displayMove(json["move"])
+            }
+        }
+    )
+}
+
+
 const submit = () => {
     const data = {
-        player: 1,
+        player: (!p1Ready) ? 1 : 2,
         cards: collect()
     }
 
     const url = `./setHand`
-    console.log(url)
+    document.getElementById('opp-move').value = ""
     fetch(url, {
         method: "POST",
         headers: {
@@ -86,6 +133,7 @@ const submit = () => {
         body: JSON.stringify(data)
     }).then(response => response.json()).then(
         json => {
+            console.log(json)
             const status = json["status"]
             if (status) {
                 if (p1Ready) {
@@ -98,6 +146,9 @@ const submit = () => {
                 }
             }
             updateStatus()
+            if ("move" in json) {
+                displayMove(json["move"])
+            }
         }
     )
 }

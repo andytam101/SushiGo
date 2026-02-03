@@ -38,8 +38,8 @@ class Game:
         self.p1_table = get_empty_hand()
         self.p2_table = get_empty_hand()
 
-    def set_p2_table(self, card_idx):
-        self.p2_table[card_idx] += 1
+        # only useful for real app, ignore when training
+        self.update_count = 0
 
     def is_game_over(self):
         return self.p1_cards.sum() == 0 and self.p2_cards.sum() == 0
